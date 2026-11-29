@@ -16,13 +16,13 @@ const FOOTER = `<footer>© 한눈 계산기 · <a href="/">다른 계산기</a> 
 const crumbs = list => '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: [['한눈 계산기', '/'], ['자동차 할부·리스 계산기', '/car/'], ...list].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + u })) }).replace(/</g, '\\u003c') + '</script>';
 
-function page({ url, title, desc, body, crumb }) {
+function page({ url, title, desc, body, crumb, noindex }) {
   return `<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="naver-site-verification" content="21421c877a507dea4b5be99d5ec0d9e9fd8d7b50" />
 <title>${esc(title)} | 한눈 계산기</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${SITE}${url}">
+<link rel="canonical" href="${SITE}${url}">${noindex ? '\n<meta name="robots" content="noindex,follow">' : ''}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${url}">
@@ -59,6 +59,8 @@ const SIDO = [...new Set(S.regions.map(r => r[0]))].map(sd => S.regions.find(r =
 const subOf = (t, reg) => { const k = kIdx(t); return k < 0 ? null : { nat: S.national[k] || 0, loc: reg[2][k] || 0, none: reg[2][k] == null }; };
 const SEOUL = S.regions.find(r => r[0] === '서울특별시') || S.regions[0];
 
+// 2026-11-29 애드센스 대비: 트림 2개 이하 비전기 차종은 표가 얇아 noindex·사이트맵 제외(전기차는 지역별 보조금 표가 있어 유지)
+const thinCar = m => m.trims.length <= 2 && !m.trims.some(t => t.fuel === '전기');
 const out = [], M = CAR_MODELS.list;
 const ASSUME = `36개월 기준. 할부는 선수금 ${DOWN}%·연 ${A.loan}%(원리금균등), 운용리스는 연 ${A.lease}%·보증금 0·잔존가치 ${RESIDUAL[N]}%·취득세 7%(경차 4%·픽업 5%, 감면 반영), 장기렌트는 연 ${A.rent}%(수수료 포함 환산)·영업용 취득세 4%·보험·세금·정비 월 ${A.extra}만원 포함으로 가정했어요. 리스·렌트는 반납 기준이에요.`;
 
@@ -81,7 +83,7 @@ M.forEach(m => {
       : `<h2>전기차 보조금</h2><div class="card"><p>이 차종은 ${ymd(S.asOf)} 기준 무공해차 통합누리집 보조금 표에서 찾지 못했어요. <a href="${S.src}" rel="nofollow noopener" target="_blank">통합누리집</a>에서 직접 확인하세요.</p></div>`;
   }
   const same = M.filter(x => x.maker === m.maker && x !== m).map(x => `<a href="/car/${x.slug}/">${esc(x.model)}</a>`).join(' · ');
-  out.push([url, page({ url, title, desc, crumb: [['차종별 가격표', '/car/list/'], [m.model, url]], body:
+  out.push([url, page({ url, title, desc, noindex: thinCar(m), crumb: [['차종별 가격표', '/car/list/'], [m.model, url]], body:
 `<h1>${esc(m.maker)} ${esc(m.model)} ${ev ? '보조금·실구매가와 ' : ''}할부·리스·렌트 월 납입금 (2026)</h1>
 <p class="lead">${esc(m.maker)} 공식 가격표 기준 ${m.model} 트림별 가격은 <b>${range}</b>이에요. ${ev ? '서울 기준 보조금을 빼면 ' + (subOf(base, SEOUL) ? `기본 트림 실구매가는 약 <b>${manw(base.price - subOf(base, SEOUL).nat - subOf(base, SEOUL).loc)}</b>이고, ` : '') : ''}36개월 할부(선수금 ${DOWN}%) 월 납입금은 약 <b>${manw(e0.i.pay)}</b>부터예요.</p>
 <a class="cta" href="/car/?model=${m.slug}">${esc(m.model)} 조건 바꿔 계산하기 →</a>
@@ -114,7 +116,7 @@ for (const d of fs.readdirSync(path.join(ROOT, 'car'))) if (!keep.has(d)) fs.rmS
 for (const [url, html] of out) { const d = path.join(ROOT, url); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), html); }
 const today = new Date().toLocaleDateString('sv-SE'), smPath = path.join(ROOT, 'sitemap.xml');
 // <!-- car --> 구간만 제자리에서 바꾼다(다른 구간 순서·내용은 그대로). 구간이 없으면 </urlset> 앞에 붙인다.
-const block = '<!-- car -->\n' + out.map(([u]) => `<url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n<!-- /car -->\n';
+const block = '<!-- car -->\n' + out.filter(([, h]) => !h.includes('content="noindex')).map(([u]) => `<url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n<!-- /car -->\n';
 const sm = fs.readFileSync(smPath, 'utf8'), RE = /<!-- car -->[\s\S]*?<!-- \/car -->\n/;
 fs.writeFileSync(smPath, RE.test(sm) ? sm.replace(RE, () => block) : sm.replace('</urlset>', block + '</urlset>'));
 console.log(`생성 ${out.length}쪽: 차종 ${M.length} (전기 ${M.filter(m => m.trims.some(t => t.fuel === '전기')).length}), 목록 1`);
