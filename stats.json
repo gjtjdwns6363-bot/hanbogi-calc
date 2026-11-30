@@ -1,9 +1,9 @@
-{"updated":"2026-11-30","views":{
+{"updated":"2026-12-01","views":{
 "/loan/":{"total":38,"d30":20},
 "/car/":{"total":103,"d30":63},
 "/hourly/":{"total":38,"d30":13},
 "/subscription/":{"total":15,"d30":4},
-"/salary/":{"total":44,"d30":23},
+"/salary/":{"total":45,"d30":24},
 "/jeonse-loan/":{"total":10,"d30":3},
 "/rent/":{"total":8,"d30":1},
 "/eitc/":{"total":6,"d30":0},
