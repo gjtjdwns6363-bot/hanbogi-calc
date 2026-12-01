@@ -1,5 +1,5 @@
 const a = require('assert'), { BOK, legalCap, calc, compare } = require('./calc.js');
-a.strictEqual(BOK.rate, 3.00); a.strictEqual(legalCap(), 5); a.strictEqual(legalCap(8.5), 10); a.strictEqual(legalCap(2.5), 4.5);
+a.strictEqual(BOK.rate, 3.25); a.strictEqual(legalCap(), 5.25); a.strictEqual(legalCap(8.5), 10); a.strictEqual(legalCap(2.5), 4.5);
 // 전세 3억 → 보증금 1억 + 월세: 2억 × 5% / 12 = 83.33만
 let r = calc('j2w', { jeonse: 30000, deposit: 10000 }, 5);
 a.ok(Math.abs(r.monthly - 83.3333) < 1e-3); a.strictEqual(r.over, false);

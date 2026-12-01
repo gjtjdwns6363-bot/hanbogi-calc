@@ -1,6 +1,6 @@
 // 전월세 전환 (주택임대차보호법 제7조의2, 시행령 제9조)
 // 법정 상한 = min(연 10%, 한국은행 기준금리 + 연 2%p). 기준금리 바뀌면 rate·updated만 고친다.
-const BOK = { rate: 3.00, updated: '2026-08-27', src: 'https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643' };
+const BOK = { rate: 3.25, updated: '2026-11-26', src: 'https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643' };
 const legalCap = (base = BOK.rate) => Math.min(10, +(base + 2).toFixed(2));
 // 금액 단위는 호출 쪽과 같게(만 원이든 원이든), rate는 연 %
 const toMonthly = (amount, rate) => amount * rate / 100 / 12;   // 보증금 → 월세
