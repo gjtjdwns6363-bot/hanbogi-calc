@@ -1,11 +1,11 @@
-{"updated":"2026-12-04","views":{
-"/loan/":{"total":40,"d30":16},
-"/car/":{"total":110,"d30":59},
+{"updated":"2026-12-05","views":{
+"/loan/":{"total":44,"d30":20},
+"/car/":{"total":112,"d30":61},
 "/hourly/":{"total":38,"d30":3},
 "/subscription/":{"total":16,"d30":5},
 "/salary/":{"total":46,"d30":20},
 "/jeonse-loan/":{"total":11,"d30":4},
-"/rent/":{"total":8,"d30":1},
+"/rent/":{"total":8,"d30":0},
 "/eitc/":{"total":6,"d30":0},
 "/brokerage/":{"total":34,"d30":14},
 "/parental-leave/":{"total":4,"d30":0},
