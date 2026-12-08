@@ -1,9 +1,9 @@
-{"updated":"2026-12-08","views":{
-"/loan/":{"total":44,"d30":18},
-"/car/":{"total":119,"d30":68},
+{"updated":"2026-12-09","views":{
+"/loan/":{"total":45,"d30":18},
+"/car/":{"total":123,"d30":72},
 "/hourly/":{"total":38,"d30":3},
-"/subscription/":{"total":16,"d30":3},
-"/salary/":{"total":46,"d30":19},
+"/subscription/":{"total":16,"d30":2},
+"/salary/":{"total":46,"d30":8},
 "/jeonse-loan/":{"total":11,"d30":4},
 "/rent/":{"total":9,"d30":1},
 "/eitc/":{"total":6,"d30":0},
@@ -12,7 +12,7 @@
 "/unemployment/":{"total":5,"d30":0},
 "/severance/":{"total":7,"d30":1},
 "/down-payment/":{"total":6,"d30":0},
-"/year-end-tax/":{"total":31,"d30":17},
+"/year-end-tax/":{"total":31,"d30":16},
 "/acquisition-tax/":{"total":19,"d30":6},
 "/capital-gains/":{"total":3,"d30":0}
 }}
