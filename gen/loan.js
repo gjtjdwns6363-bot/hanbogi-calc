@@ -59,7 +59,7 @@ const out = [];
 for (const m of AMTS) {
   const url = `/loan/${m}/`, name = kr(m).replace(/원$/, ''), base = pay(m, R0, 30), prin = pay(m, R0, 30, 'equalPrin'), p40 = pay(m, R0, 40);
   const inc0 = needInc(m, 'reg', 'var', 0), incL = needInc(m, 'local', 'var', 0);
-  const title = `${name} 대출 이자·월 상환액 2026 — 금리·만기별 표와 필요 연소득`;
+  const title = `${name} 대출 이자·월 상환액 2027 — 금리·만기별 표와 필요 연소득`;
   const desc = `주택담보대출 ${name}을 연 ${R0}%·30년 원리금균등으로 빌리면 월 ${won(base.firstPay)}, 총이자 ${manw(base.totalInt)}이에요. 금리 3~6%·만기 20~40년별 월 상환액, 원금균등 비교, 스트레스 DSR로 필요한 연소득까지 정리했어요.`;
   const rateRows = RATES_T.map(r => `<tr${r === R0 ? ' class="me"' : ''}><td>연 ${r.toFixed(2)}%${r === R0 ? ' <span class="sub">은행 평균</span>' : ''}</td>${TERMS.map(y => `<td class="n">${won(pay(m, r, y).firstPay)}</td>`).join('')}<td class="n">${manw(pay(m, r, 30).totalInt)}</td></tr>`).join('');
   const capNote = m > 60000 ? `수도권·규제지역은 주택구입 주담대가 최대 6억 원(시가 15억 초과 4억, 25억 초과 2억)이라 ${name}은 은행 주담대만으로는 빌릴 수 없어요. 지방 주택이거나 여러 대출을 합친 경우에만 해당돼요.`
@@ -69,7 +69,7 @@ for (const m of AMTS) {
   out.push([url, page({ url, title, desc, crumb: [['대출 금액별 표', '/loan/list/'], [name + ' 대출', url]],
     qa: [[`${name} 대출 월 상환액은 얼마인가요?`, `연 ${R0}%, 30년 원리금균등이면 매달 ${won(base.firstPay)}씩 내고 총이자는 ${manw(base.totalInt)}이에요. 40년이면 월 ${won(p40.firstPay)}, 원금균등이면 첫 달 ${won(prin.firstPay)}에서 점점 줄어요.`],
          [`${name} 주담대를 받으려면 연소득이 얼마나 필요한가요?`, `은행 DSR 40%, 30년, 연 ${R0}% 기준으로 다른 대출이 없다면 수도권·규제지역 변동금리는 스트레스 금리 ${REG.stress.reg}%p가 더해져 약 ${kr(inc0)}, 지방 변동금리는 약 ${kr(incL)}의 연소득이 필요해요.`]],
-    body: `<h1>${name} 대출 이자·월 상환액 (2026년)</h1>
+    body: `<h1>${name} 대출 이자·월 상환액 (2027년)</h1>
 <p class="lead">주택담보대출 <b>${name}</b>을 은행 평균 금리 연 ${R0}%, 30년 원리금균등으로 빌리면 매달 <b id="rpay">${won(base.firstPay)}</b>을 내고, 30년 동안 이자만 <b>${manw(base.totalInt)}</b>을 내요.</p>
 <a class="cta" href="/loan/?amt=${m}">${name} 내 조건으로 계산하기 →</a>
 <h2>금리·만기별 월 상환액 <span class="hint">원리금균등</span></h2>
@@ -83,7 +83,7 @@ for (const m of AMTS) {
 <p class="hint">원금균등은 처음 부담이 크지만 총이자가 ${manw(base.totalInt - prin.totalInt)} 적어요.</p></div>
 <h2>${name} 빌리려면 연소득은? <span class="hint">스트레스 DSR 반영</span></h2>
 <div class="card"><table><tr><th>금리 유형</th><th class="n">DSR 계산 금리</th><th class="n">필요 연소득</th></tr>${INC_ROWS.map(([t, a, ty, f]) => { const ad = stressAdd(a, ty, f, 30); return `<tr><td>${t}</td><td class="n">${(R0 + ad).toFixed(2)}%${ad ? ` <span class="sub">+${ad}%p</span>` : ''}</td><td class="n">${kr(needInc(m, a, ty, f))} 이상</td></tr>`; }).join('')}</table>
-<p class="hint">은행 DSR 40%, 30년 원리금균등, 연 ${R0}%, 다른 대출이 없고 대출 받는 사람(차주) 본인 소득 기준으로 가정. 스트레스 금리는 한도 계산에만 더하고 실제 이자에는 붙지 않아요. 수도권·규제지역 ${REG.stress.reg}%p, 지방 ${REG.stress.local}%p(2026년 말까지)이고 혼합형·주기형은 고정기간 비중만큼 덜 더해요. 근거: 금융위원회 3단계 스트레스 DSR(2025.7), 주택시장 안정화 대책(2025.10.15).</p>
+<p class="hint">은행 DSR 40%, 30년 원리금균등, 연 ${R0}%, 다른 대출이 없고 대출 받는 사람(차주) 본인 소득 기준으로 가정. 스트레스 금리는 한도 계산에만 더하고 실제 이자에는 붙지 않아요. 수도권·규제지역 ${REG.stress.reg}%p, 지방 ${REG.stress.local}%p(2027년 6월 말까지)이고 혼합형·주기형은 고정기간 비중만큼 덜 더해요. 근거: 금융위원회 3단계 스트레스 DSR(2025.7), 주택시장 안정화 대책(2025.10.15).</p>
 <p>${capNote}</p></div>
 <h2>정책대출로 ${name}?</h2>
 <div class="card"><p>${pol.length ? `최대 한도로 ${name}까지 가능한 정책대출: <b>${pol.map(([t]) => t).join(', ')}</b>. 정책대출은 DSR 대신 소득·집값 기준과 LTV로 한도를 정해요.` : `디딤돌(최대 3.2억)·신생아 특례(4억)·보금자리론(최대 4.2억)은 한도가 ${name}보다 작아요. 은행 주담대나 정책대출+은행 대출 조합을 알아봐야 해요.`} 자격(소득·집값·무주택)은 <a href="/loan/#limit">계산기 ①</a>에서 바로 확인할 수 있어요.</p></div>
@@ -94,9 +94,9 @@ for (const m of AMTS) {
 
 // 목록
 out.push(['/loan/list/', page({ url: '/loan/list/', crumb: [['대출 금액별 표', '/loan/list/']],
-  title: '대출 금액별 월 상환액 표 2026 — 1억·2억·3억·5억 주담대 이자',
+  title: '대출 금액별 월 상환액 표 2027 — 1억·2억·3억·5억 주담대 이자',
   desc: `주택담보대출 5천만 원부터 10억 원까지 금액별로 은행 평균 금리 연 ${R0}%·30년 원리금균등 월 상환액과 총이자, 스트레스 DSR로 필요한 연소득을 한 표로 정리했어요.`,
-  body: `<h1>대출 금액별 월 상환액 표 (2026년)</h1>
+  body: `<h1>대출 금액별 월 상환액 표 (2027년)</h1>
 <p class="lead">은행 평균 금리 연 ${R0}%, 원리금균등 기준이에요. 금액을 누르면 금리·만기별 표와 필요 연소득을 볼 수 있어요.</p>
 <a class="cta" href="/loan/">내 조건으로 계산하기 →</a>
 <div class="card"><div style="overflow-x:auto"><table><tr><th>대출 금액</th><th class="n">30년 월</th><th class="n">40년 월</th><th class="n">총이자 (30년)</th><th class="n">필요 연소득<br><span class="sub">수도권 변동</span></th></tr>${AMTS.map(m => `<tr><td><a href="/loan/${m}/">${kr(m).replace(/원$/, '')}</a></td><td class="n">${won(pay(m, R0, 30).firstPay)}</td><td class="n">${won(pay(m, R0, 40).firstPay)}</td><td class="n">${manw(pay(m, R0, 30).totalInt)}</td><td class="n">${kr(needInc(m, 'reg', 'var', 0))}</td></tr>`).join('')}</table></div>

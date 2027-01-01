@@ -52,3 +52,8 @@ assert.deepStrictEqual([r.ltcg, r.base, r.tax, r.local], [0, 667500000, Math.flo
 const fs = require('fs'), p = require('path').join(__dirname, 'gain-10000', 'index.html');
 if (fs.existsSync(p)) assert.strictEqual(fs.readFileSync(p, 'utf8').match(/id="r10">([^<]+)</)[1], '14,124,000원');
 console.log('ok');
+
+// 거주 10년 이상 1세대1주택(양도가 30억 이하)은 2027.1.1 이후 양도부터 기본공제 2,500만, 그 전·30억 초과·거주 9년은 250만
+{ const q = o => calc({ sale: 20e8, buy: 10e8, cost: 0, acq: '2010-01-01', date: '2027-01-02', reside: 10, kind: 'one', ...o }).basic;
+  assert.deepStrictEqual([q(), q({ date: '2026-12-31' }), q({ sale: 31e8 }), q({ reside: 9 })], [25e6, 25e5, 25e5, 25e5]); }
+console.log('기본공제 확인');

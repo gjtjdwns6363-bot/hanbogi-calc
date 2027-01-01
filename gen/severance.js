@@ -43,11 +43,11 @@ ${FOOTER}
 `;
 }
 
-// 가정: 2026-09-30까지 일하고 퇴직(퇴직일 10-01), 입사일은 정확히 N년 전 10-01, 3개월(7/1~9/30 = 92일) 동안 매달 같은 월급, 상여·연차수당 없음
-const END = '2026-10-01', YEARS = Array.from({ length: 30 }, (_, i) => i + 1);
+// 가정: 2027-09-30까지 일하고 퇴직(퇴직일 10-01), 입사일은 정확히 N년 전 10-01, 3개월(7/1~9/30 = 92일) 동안 매달 같은 월급, 상여·연차수당 없음
+const END = '2027-10-01', YEARS = Array.from({ length: 30 }, (_, i) => i + 1);
 const WAGES = []; for (let w = 200; w <= 800; w += 50) WAGES.push(w);
-const one = (n, w) => { const r = calc({ start: `${2026 - n}-10-01`, end: END, wage3: w * 3e4 }); return { ...r, irp: irpTax(r.t)[0].tax }; };
-const ASSUME = `2026년 9월 30일까지 일하고 퇴직, 입사일은 정확히 근속연수만큼 전(10월 1일), 퇴직 전 3개월(7~9월, 92일) 동안 매달 같은 세전 월급, 상여금·연차수당 없음으로 계산했어요. 상여금·연차수당이 있으면 퇴직금이 늘어나니 <a href="/severance/">계산기</a>에 넣어 보세요.`;
+const one = (n, w) => { const r = calc({ start: `${2027 - n}-10-01`, end: END, wage3: w * 3e4 }); return { ...r, irp: irpTax(r.t)[0].tax }; };
+const ASSUME = `2027년 9월 30일까지 일하고 퇴직, 입사일은 정확히 근속연수만큼 전(10월 1일), 퇴직 전 3개월(7~9월, 92일) 동안 매달 같은 세전 월급, 상여금·연차수당 없음으로 계산했어요. 상여금·연차수당이 있으면 퇴직금이 늘어나니 <a href="/severance/">계산기</a>에 넣어 보세요.`;
 const out = [];
 
 YEARS.forEach((n, i) => {
@@ -55,13 +55,13 @@ YEARS.forEach((n, i) => {
   const rows = WAGES.map(w => { const r = one(n, w);
     return `<tr><td>${w.toLocaleString('ko-KR')}만원</td><td class="n"${w === 300 ? ' id="r300"' : ''}>${won(r.pay)}</td><td class="n">${won(r.t.tax + r.t.local)}</td><td class="n"><b>${won(r.net)}</b></td><td class="n">${won(r.irp)}</td></tr>`; }).join('');
   const t = r300.t;
-  const title = `근속 ${n}년 퇴직금 2026 — 월급별 퇴직금·퇴직소득세·세후 실수령액`;
+  const title = `근속 ${n}년 퇴직금 2027 — 월급별 퇴직금·퇴직소득세·세후 실수령액`;
   const desc = `${n}년 일하고 퇴직하면 월급 300만원 기준 퇴직금은 약 ${manw(r300.pay)}, 퇴직소득세·지방소득세 ${won(t.tax + t.local)}을 빼면 ${manw(r300.net)}이에요. 월급 200만~800만원별 퇴직금과 세금, IRP로 받을 때 세금까지 한 표로 정리했어요.`;
   const nav = `<nav class="pn">${i ? `<a href="/severance/year-${n - 1}/">← 근속 ${n - 1}년</a>` : '<span></span>'}<a href="/severance/list/">근속연수별 전체 표</a>${n < 30 ? `<a href="/severance/year-${n + 1}/">근속 ${n + 1}년 →</a>` : '<span></span>'}</nav>`;
   out.push([url, page({ url, title, desc, crumb: [['근속연수별 퇴직금 표', '/severance/list/'], [`근속 ${n}년 퇴직금`, url]],
     head: '\n' + faq([[`${n}년 근무하면 퇴직금은 얼마인가요?`, `월급이 매달 같고 상여금이 없다면 퇴직금은 월급 × ${n}보다 조금 적어요(1일 평균임금을 달력 일수로 나누기 때문). 월급 300만원이면 약 ${manw(r300.pay)}이고, 퇴직소득세와 지방소득세 ${won(t.tax + t.local)}을 빼면 약 ${manw(r300.net)}을 받아요.`],
       [`근속 ${n}년 퇴직소득세는 어떻게 계산하나요?`, `근속연수공제 ${won(t.td)}을 빼고 ${n}년으로 나눠 12를 곱한 환산급여에서 환산급여공제를 뺀 과세표준에 기본세율을 적용한 뒤, 다시 12로 나누고 근속연수 ${n}년을 곱해요. 월급 300만원이면 퇴직소득세 ${won(t.tax)}, 지방소득세 ${won(t.local)}이에요.`]]),
-    body: `<h1>근속 ${n}년 퇴직금 (2026년)</h1>
+    body: `<h1>근속 ${n}년 퇴직금 (2027년)</h1>
 <p class="lead">${n}년 일하고 퇴직하면 월급 300만원 기준 퇴직금은 <b>${won(r300.pay)}</b>, 세금 ${won(t.tax + t.local)}을 빼면 <b>${won(r300.net)}</b>을 받아요. IRP로 받아 10년 안에 연금으로 나눠 받으면 세금은 ${won(r300.irp)}으로 줄어요.</p>
 <a class="cta" href="/severance/">내 입사일·월급·상여금으로 계산하기 →</a>
 <h2>월급별 퇴직금 (근속 ${n}년)</h2>
@@ -87,9 +87,9 @@ ${nav}
 // 목록: 근속연수 × 월급 (세전 퇴직금)
 const LW = [200, 300, 400, 500, 600, 800];
 out.push(['/severance/list/', page({ url: '/severance/list/', crumb: [['근속연수별 퇴직금 표', '/severance/list/']],
-  title: '근속연수별 퇴직금 표 2026 — 1년~30년, 월급 200만~800만원',
+  title: '근속연수별 퇴직금 표 2027 — 1년~30년, 월급 200만~800만원',
   desc: '근속 1년부터 30년까지, 월급 200만~800만원별 예상 퇴직금과 퇴직소득세를 뺀 세후 금액을 한 표로 정리했어요. 근속연수를 누르면 월급별 상세 표와 세금 계산 과정을 볼 수 있어요.',
-  body: `<h1>근속연수별 퇴직금 표 (2026년)</h1>
+  body: `<h1>근속연수별 퇴직금 표 (2027년)</h1>
 <p class="lead">세후 퇴직금(퇴직소득세·지방소득세를 뺀 금액)이에요. 근속연수를 누르면 월급 50만원 단위 표와 세금 계산 과정, IRP로 받을 때 세금이 나와요.</p>
 <a class="cta" href="/severance/">내 조건으로 직접 계산하기 →</a>
 <div class="card"><div style="overflow-x:auto"><table><tr><th>근속</th>${LW.map(w => `<th class="n">월 ${w}만</th>`).join('')}</tr>

@@ -59,20 +59,20 @@ for (const [t, slug, name, def] of HH) {
   const r = (m, o = {}) => E.calc({ type: t, income: m * 1e4, kids: 0, asset: 'low', ...o });
   const rows = incs.map(m => { const a = r(m), k1 = kids ? E.calc({ type: t, income: m * 1e4, kids: 1, asset: 'low' }).ctc : 0;
     return `<tr><td>${m.toLocaleString('ko-KR')}만 원</td><td class="n"><b>${won(a.eitc)}</b></td><td class="n">${won(r(m, { asset: 'mid' }).eitc)}</td><td class="n">${won(r(m, { late: true }).eitc)}</td>${kids ? `<td class="n">${won(k1)}</td><td class="n">${won(k1 * 2)}</td><td class="n">${won(k1 * 3)}</td>` : ''}</tr>`; }).join('');
-  const title = `${name} 근로장려금${kids ? '·자녀장려금' : ''} 소득별 금액표 2026 (2025년 소득분)`;
+  const title = `${name} 근로장려금${kids ? '·자녀장려금' : ''} 소득별 금액표 2027 (2026년 소득분)`;
   const desc = `${name} 근로장려금은 최대 ${p.max}만 원, 총소득 ${p.cap.toLocaleString('ko-KR')}만 원 미만이면 받아요. 소득 100만 원 단위 예상액과 재산 감액(50%)·기한 후 신청(95%) 금액${kids ? ', 자녀 1~3명 자녀장려금' : ''}을 한 표로 정리했어요.`;
   const other = HH.filter(h => h[0] !== t).map(h => `<a href="/eitc/${h[1]}/">${h[2]}</a>`).join(' · ');
   out.push([url, page({ url, title, desc, crumb: [['근로·자녀장려금 계산기', '/eitc/'], [name + ' 소득별 금액표', url]],
-    qa: [[`${name} 근로장려금은 최대 얼마인가요?`, `2025년 소득분 기준 ${name}는 부부합산 총소득 ${p.up.toLocaleString('ko-KR')}만~${p.flatEnd.toLocaleString('ko-KR')}만 원 구간에서 최대 ${p.max}만 원을 받고, 총소득 ${p.cap.toLocaleString('ko-KR')}만 원 이상이면 받을 수 없습니다.`],
+    qa: [[`${name} 근로장려금은 최대 얼마인가요?`, `2026년 소득분 기준 ${name}는 부부합산 총소득 ${p.up.toLocaleString('ko-KR')}만~${p.flatEnd.toLocaleString('ko-KR')}만 원 구간에서 최대 ${p.max}만 원을 받고, 총소득 ${p.cap.toLocaleString('ko-KR')}만 원 이상이면 받을 수 없습니다.`],
       [`${name}는 어떤 가구인가요?`, def + '입니다.']],
     body: `<h1>${esc(name)} 근로장려금${kids ? '·자녀장려금' : ''} 소득별 금액표</h1>
-<p class="lead">${esc(def)}예요. 2025년 소득분(2026년 신청) ${name} 근로장려금은 총소득 <b>${p.up.toLocaleString('ko-KR')}만~${p.flatEnd.toLocaleString('ko-KR')}만 원</b>에서 최대 <b>${p.max}만 원</b>이고, ${p.cap.toLocaleString('ko-KR')}만 원 이상이면 받을 수 없어요.${kids ? ' 자녀장려금은 총소득 7,000만 원 미만이면 자녀 1명당 최대 100만 원이에요.' : ''}</p>
+<p class="lead">${esc(def)}예요. 2026년 소득분(2027년 신청) ${name} 근로장려금은 총소득 <b>${p.up.toLocaleString('ko-KR')}만~${p.flatEnd.toLocaleString('ko-KR')}만 원</b>에서 최대 <b>${p.max}만 원</b>이고, ${p.cap.toLocaleString('ko-KR')}만 원 이상이면 받을 수 없어요.${kids ? ' 자녀장려금은 총소득 7,000만 원 미만이면 자녀 1명당 최대 100만 원이에요.' : ''}</p>
 <a class="cta" href="/eitc/">내 소득·재산으로 계산하기 →</a>
 <h2>소득별 예상 장려금 <span class="hint">총소득(부부합산) 구간의 시작 금액 기준</span></h2>
 <div class="card"><div style="overflow-x:auto"><table><tr><th>총소득</th><th class="n">근로장려금</th><th class="n">재산 1.7억~2.4억<br><span class="sub">50%</span></th><th class="n">기한 후 신청<br><span class="sub">95%</span></th>${kids ? '<th class="n">자녀 1명</th><th class="n">자녀 2명</th><th class="n">자녀 3명</th>' : ''}</tr>${rows}</table></div>
 <p class="hint">총소득 = 근로소득 총급여 + 사업소득(매출 × 업종별 조정률 20~90%) + 종교인소득 등. 표의 금액은 그 소득 구간(100만 원 단위)의 산정액이에요. 재산 2억 4천만 원 이상이면 받을 수 없고, 기한 후 신청에 재산 감액까지 겹치면 둘 다 적용돼요.${kids ? ' 자녀장려금은 자녀세액공제를 받았으면 그만큼 빠져요.' : ''} 근거: 조세특례제한법 제100조의5·제100조의29, 시행령 별표 11·11의2, 국세청 안내(2026년 9월 27일 확인).</p></div>
 <h2>신청과 지급</h2>
-<div class="card"><p>정기신청(5월)분은 9월 말까지(2026년은 8월 27일) 지급됐고, 2025년 소득분 기한 후 신청은 <b>2026년 12월 1일까지</b> 홈택스·손택스·ARS(1544-9944)로 할 수 있어요. 기한 후 신청은 95%를 신청일부터 4개월 안에 받아요.</p></div>
+<div class="card"><p>2026년 소득분 정기신청은 <b>2027년 5월</b>에 홈택스·손택스·ARS(1544-9944)로 하고 9월 말까지 받아요. 근로소득만 있으면 3월 1~15일에 반기 신청(하반기분)도 할 수 있어요. 5월을 놓치면 11월 말까지 기한 후 신청으로 95%를 신청일부터 4개월 안에 받아요. 정확한 날짜는 국세청 안내를 확인하세요.</p></div>
 <p>📊 다른 가구 유형: ${other}</p>
 <p>🔎 정부 지원금 찾기: <a href="${G('저소득')}">저소득 가구</a> · <a href="${G(t === 'single' ? '1인-가구' : '다자녀')}">${t === 'single' ? '1인 가구' : '다자녀'}</a> 지원금 모음</p>
 <p>🧮 함께 쓰는 계산기: <a href="/eitc/">근로·자녀장려금 계산기</a> · <a href="/salary/">연봉 실수령액 계산기</a> · <a href="/year-end-tax/">연말정산 계산기</a></p>` })]);
@@ -88,14 +88,14 @@ WAGES.forEach((m, i) => {
   const solo = P.calc({ wage, months: 18, mode: 'bothLater', spouseMonths: 18 }), six = P.calc({ wage, months: 6, mode: 'both18', spouseMonths: 6 });
   const single = P.calc({ wage, months: 18, mode: 'single' }), t12 = solo.rows.slice(0, 12).reduce((s, r) => s + r.pay, 0);
   const cb = P.combos(wage, wage), sp = P.spouseLeave(wage), sh = [35, 30, 25, 20, 15].map(a => [a, P.shortHours({ wage, after: a })]);
-  const title = `월급 ${m}만원 육아휴직 급여 2026 — 월별 금액·6+6 부모육아휴직 총액`;
+  const title = `월급 ${m}만원 육아휴직 급여 2027 — 월별 금액·6+6 부모육아휴직 총액`;
   const desc = `월 통상임금 ${m}만 원이면 육아휴직 급여는 1~3개월 월 ${manw(solo.rows[0].pay)}, 4~6개월 ${manw(solo.rows[3].pay)}, 7개월부터 ${manw(solo.rows[6].pay)}이고 12개월 총 ${manw(t12)}이에요. 6+6 부모육아휴직 부부 합계 ${manw(six.total * 2)}, 근로시간 단축·배우자 출산휴가 급여까지 정리했어요.`;
   const mrows = solo.rows.map((r, j) => `<tr><td>${r.m}개월째</td><td class="n">${won(r.pay)}</td><td class="n">${j < 6 ? won(six.rows[j].pay) : '—'}</td><td class="n">${won(single.rows[j].pay)}</td></tr>`).join('');
   const nav = [WAGES[i - 1], WAGES[i + 1]].map((w, k) => w ? `<a href="/parental-leave/wage-${w}/">${k ? '' : '← '}월급 ${w}만원${k ? ' →' : ''}</a>` : '<span></span>').join('');
   out.push([url, page({ url, title, desc, noindex: m % WAGE_STEP > 0, crumb: [['육아휴직 급여 계산기', '/parental-leave/'], ['월급별 육아휴직 급여', '/parental-leave/wage/'], [`월급 ${m}만원`, url]],
-    qa: [[`월급 ${m}만원이면 육아휴직 급여는 얼마인가요?`, `월 통상임금 ${m}만 원 기준 2026년 육아휴직 급여는 1~3개월째 월 ${won(solo.rows[0].pay)}, 4~6개월째 ${won(solo.rows[3].pay)}, 7개월째부터 ${won(solo.rows[6].pay)}이고, 12개월 합계 ${won(t12)}입니다. 사후지급금 없이 휴직 중 전액 받고 비과세입니다.`],
+    qa: [[`월급 ${m}만원이면 육아휴직 급여는 얼마인가요?`, `월 통상임금 ${m}만 원 기준 2027년 육아휴직 급여는 1~3개월째 월 ${won(solo.rows[0].pay)}, 4~6개월째 ${won(solo.rows[3].pay)}, 7개월째부터 ${won(solo.rows[6].pay)}이고, 12개월 합계 ${won(t12)}입니다. 사후지급금 없이 휴직 중 전액 받고 비과세입니다.`],
       [`월급 ${m}만원 부부가 6+6으로 쓰면 얼마인가요?`, `자녀 생후 18개월 안에 부부 모두 6개월씩 쓰면 한 사람당 ${won(six.total)}, 부부 합계 ${won(six.total * 2)}입니다.`]],
-    body: `<h1>월급 ${m}만원 육아휴직 급여 (2026년)</h1>
+    body: `<h1>월급 ${m}만원 육아휴직 급여 (2027년)</h1>
 <p class="lead">월 통상임금 <b>${m}만 원</b>이면 혼자 12개월 쓸 때 총 <b>${manw(t12)}</b>, 부부가 자녀 생후 18개월 안에 6개월씩 쓰면(6+6) 부부 합계는 <b>${manw(six.total * 2)}</b>예요. 사후지급금 없이 휴직 중에 전액, 비과세로 받아요.</p>
 <a class="cta" href="/parental-leave/?wage=${wage}">내 조건으로 계산하기 →</a>
 <h2>월별 육아휴직 급여</h2>
@@ -116,9 +116,9 @@ WAGES.forEach((m, i) => {
 <p class="hint">기준: 고용보험법 제70조·제73조, 시행령 제95조·제95조의3, 찾기쉬운 생활법령정보(2026. 8. 15. 기준), ${P.RATES.updated} 확인. 참고용이며 실제 금액은 고용센터가 정해요.</p>` })]);
 });
 out.push(['/parental-leave/wage/', page({ url: '/parental-leave/wage/', crumb: [['육아휴직 급여 계산기', '/parental-leave/'], ['월급별 육아휴직 급여', '/parental-leave/wage/']],
-  title: '월급별 육아휴직 급여 표 2026 — 200만~500만원 월별·총액',
-  desc: '월 통상임금 200만~500만 원(10만 원 단위)별 2026년 육아휴직 급여 월별 금액, 12개월 총액, 6+6 부모육아휴직 부부 합계를 한 표로 정리했어요.',
-  body: `<h1>월급별 육아휴직 급여 표 (2026년)</h1>
+  title: '월급별 육아휴직 급여 표 2027 — 200만~500만원 월별·총액',
+  desc: '월 통상임금 200만~500만 원(10만 원 단위)별 2027년 육아휴직 급여 월별 금액, 12개월 총액, 6+6 부모육아휴직 부부 합계를 한 표로 정리했어요.',
+  body: `<h1>월급별 육아휴직 급여 표 (2027년)</h1>
 <p class="lead">월 통상임금별로 1~3개월·4~6개월·7개월부터 받는 금액과 12개월 총액, 6+6 부모육아휴직 부부 합계예요. 월급을 누르면 자세한 표가 나와요.</p>
 <a class="cta" href="/parental-leave/">내 조건으로 계산하기 →</a>
 <div class="card"><div style="overflow-x:auto"><table><tr><th>월 통상임금</th><th class="n">1~3개월</th><th class="n">4~6개월</th><th class="n">7개월~</th><th class="n">12개월 총액</th><th class="n">6+6 부부 합계</th></tr>${WAGES.map(m => { const w = m * 1e4, r = P.calc({ wage: w, months: 12, mode: 'solo' }), s6 = P.calc({ wage: w, months: 6, mode: 'both18', spouseMonths: 6 });

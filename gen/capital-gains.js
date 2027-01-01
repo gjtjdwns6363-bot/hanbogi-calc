@@ -44,9 +44,9 @@ ${FOOTER}
 `;
 }
 
-// 표 기준: 양도일 2026-10-01, 필요경비를 뺀 양도차익, 기본공제 250만, 같은 해 다른 양도 없음. 보유 기간은 취득일을 앞당겨 만든다.
-const DATE = '2026-10-01', BUY = 5e8;
-const HOLDS = [['1년 미만', '2026-04-01'], ['1~2년', '2025-04-01'], ['2년', '2024-10-01'], ['3년', '2023-10-01'], ['5년', '2021-10-01'], ['7년', '2019-10-01'], ['10년', '2016-10-01'], ['15년 이상', '2011-10-01']];
+// 표 기준: 양도일 2027-01-01, 필요경비를 뺀 양도차익, 기본공제 250만, 같은 해 다른 양도 없음. 보유 기간은 취득일을 앞당겨 만든다.
+const DATE = '2027-01-01', BUY = 5e8;
+const HOLDS = [['1년 미만', '2026-07-01'], ['1~2년', '2025-07-01'], ['2년', '2025-01-01'], ['3년', '2024-01-01'], ['5년', '2022-01-01'], ['7년', '2020-01-01'], ['10년', '2017-01-01'], ['15년 이상', '2012-01-01']];
 const tax = (m, acq, kind) => { const r = calc({ sale: BUY + m * 1e4, buy: BUY, cost: 0, acq, date: DATE, reside: 0, kind, adjBuy: false }); return { ...r, total: r.tax + r.local }; };
 const GAINS = [3000, 5000, 7000, 10000, 15000, 20000, 30000, 50000, 70000, 100000];
 const href = m => `/${DIR}/gain-${m}/`;
@@ -57,13 +57,13 @@ GAINS.forEach((m, i) => {
   const rows = HOLDS.map(([lbl, acq]) => { const a = tax(m, acq, 'multi'), b = tax(m, acq, 'h2'), c = tax(m, acq, 'h3');
     return `<tr${lbl === '10년' ? ' class="me"' : ''}><td>${lbl}</td><td class="n">${Math.round(a.rate * 100)}%</td><td class="n">${won(a.total)}</td><td class="n">${won(b.total)}</td><td class="n">${won(c.total)}</td></tr>`; }).join('');
   const d = t10; // 10년 보유 일반 상세
-  const title = `양도차익 ${name.replace(/원$/, '')} 양도세 2026 — 보유기간별·다주택 중과 세액표`;
+  const title = `양도차익 ${name.replace(/원$/, '')} 양도세 2027 — 보유기간별·다주택 중과 세액표`;
   const desc = `주택 양도차익 ${name}이면 10년 보유(중과 없음) 양도세는 지방소득세 포함 ${won(t10.total)}, 2년 보유면 ${won(t2.total)}, 조정대상지역 2주택 중과면 ${won(h2.total)}이에요. 보유기간 1년 미만~15년, 3주택 중과까지 한 표로.`;
   const nav = `<nav class="pn">${i > 0 ? `<a href="${href(GAINS[i - 1])}">← ${kr(GAINS[i - 1])}</a>` : '<span></span>'}<a href="/${DIR}/list/">양도차익별 전체 표</a>${i < GAINS.length - 1 ? `<a href="${href(GAINS[i + 1])}">${kr(GAINS[i + 1])} →</a>` : '<span></span>'}</nav>`;
   out.push([url, page({ url, title, desc, crumb: [['양도차익별 양도세 표', `/${DIR}/list/`], [`양도차익 ${name}`, url]],
     head: faq([[`양도차익 ${name}이면 양도세가 얼마인가요?`, `1세대 1주택 비과세가 아니고 중과 대상도 아니라면 10년 보유 시 장기보유특별공제 20%를 받아 양도소득세 ${won(t10.tax)}, 지방소득세 ${won(t10.local)}로 합계 ${won(t10.total)}입니다. 2년 보유면 ${won(t2.total)}, 조정대상지역 2주택 중과(10년 보유)면 ${won(h2.total)}입니다.`],
       ['1세대 1주택도 양도세를 내나요?', '양도일 현재 1세대 1주택이고 2년 이상 보유(2017년 8월 3일 이후 조정대상지역 취득분은 2년 거주도)했다면 양도가액 12억 원까지 비과세입니다. 12억 원을 넘으면 넘는 비율만큼만 과세하고 장기보유특별공제는 최대 80%입니다.']]),
-    body: `<h1>양도차익 ${name} 양도소득세 (2026년)</h1>
+    body: `<h1>양도차익 ${name} 양도소득세 (2027년)</h1>
 <p class="lead">집을 팔아 남긴 차익(양도가액 − 취득가액 − 필요경비)이 ${name}이면, 1세대 1주택 비과세가 아니고 중과 대상이 아닐 때 <b>10년 보유 기준 ${won(t10.total)}</b>(지방소득세 포함)을 내요. 보유 기간이 짧거나 조정대상지역 다주택 중과면 크게 늘어나요.</p>
 <div class="card">
 <div>10년 보유 · 중과 없음 (지방소득세 포함)</div><div class="big" id="r10">${won(t10.total)}</div>
@@ -79,16 +79,16 @@ GAINS.forEach((m, i) => {
 <div class="card"><p>양도일 현재 1세대 1주택(일시적 2주택 포함)이고 2년 이상 보유했다면 양도가액 12억 원까지는 <b>비과세</b>예요. 2017년 8월 3일 이후 조정대상지역에서 산 집은 2년 이상 거주도 해야 해요. 12억 원을 넘는 고가주택은 양도차익 × (양도가액 − 12억) ÷ 양도가액만 과세하고, 2년 이상 거주했다면 장기보유특별공제가 보유·거주 각 연 4%로 최대 80%까지 늘어나요. 양도가액·거주 기간이 필요해 <a href="/capital-gains/">계산기</a>에서 계산해 보세요.</p></div>
 
 <h2>어떻게 계산했나요</h2>
-<div class="card"><p class="hint">양도일 ${ymd(DATE)}, 양도차익 ${name}(필요경비 반영 후), 같은 해 다른 양도 없음, 기본공제 250만 원을 가정했어요. 원 미만은 버렸어요. 기준일 ${ymd(RULES.updated)}. 근거: 소득세법 제55조·제95조·제103조·제104조, 지방세법 제103조의3. 다주택 중과 여부는 양도일 현재 조정대상지역인지로 정해요(지역 목록은 <a href="/acquisition-tax/">취득세 계산기</a> 아래 현황 표). 2026년 8월 발표된 세제개편안은 국회 통과 전이라 반영하지 않았어요.</p></div>
+<div class="card"><p class="hint">양도일 ${ymd(DATE)}, 양도차익 ${name}(필요경비 반영 후), 같은 해 다른 양도 없음, 기본공제 250만 원을 가정했어요. 원 미만은 버렸어요. 기준일 ${ymd(RULES.updated)}. 근거: 소득세법 제55조·제95조·제103조·제104조, 지방세법 제103조의3. 다주택 중과 여부는 양도일 현재 조정대상지역인지로 정해요(지역 목록은 <a href="/acquisition-tax/">취득세 계산기</a> 아래 현황 표). 2027~2028년 다주택 중과 한시 완화는 대상 주택을 정할 시행령이 아직 공포되지 않아 반영하지 않았어요.</p></div>
 ${nav}
 <p>🧮 함께 쓰는 계산기: <a href="/capital-gains/">양도소득세 계산기</a> · <a href="/acquisition-tax/">취득세 계산기</a> · <a href="/brokerage/">중개수수료 계산기</a></p>`
   })]);
 });
 
 out.push([`/${DIR}/list/`, page({ url: `/${DIR}/list/`, crumb: [['양도차익별 양도세 표', `/${DIR}/list/`]],
-  title: '양도차익별 양도세 표 2026 — 3천만원~10억 (보유기간·다주택 중과별)',
+  title: '양도차익별 양도세 표 2027 — 3천만원~10억 (보유기간·다주택 중과별)',
   desc: '주택 양도차익 3천만원부터 10억원까지 보유 기간(1년 미만~15년)과 다주택 중과 여부별 양도소득세·지방소득세 합계를 한 표에 정리했어요.',
-  body: `<h1>양도차익별 양도세 표 (2026년)</h1>
+  body: `<h1>양도차익별 양도세 표 (2027년)</h1>
 <p class="lead">주택을 팔아 남긴 차익별로 내야 할 양도소득세(지방소득세 포함)예요. 1세대 1주택 비과세가 아닌 경우 기준이고, 금액을 누르면 보유 기간별 표를 볼 수 있어요.</p>
 <a class="cta" href="/capital-gains/">내 조건으로 직접 계산하기 →</a>
 <div class="card"><div style="overflow-x:auto"><table><tr><th>양도차익</th><th class="n">2년 보유</th><th class="n">10년 보유</th><th class="n">조정 2주택 중과<br><span class="sub">10년</span></th></tr>${GAINS.map(m => `<tr><td><a href="${href(m)}">${kr(m)}</a></td><td class="n">${won(tax(m, HOLDS[2][1], 'multi').total)}</td><td class="n">${won(tax(m, HOLDS[6][1], 'multi').total)}</td><td class="n">${won(tax(m, HOLDS[6][1], 'h2').total)}</td></tr>`).join('')}</table></div>

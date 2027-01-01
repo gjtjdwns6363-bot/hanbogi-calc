@@ -8,7 +8,7 @@ const pmt = (P, B, rPct, n) => { const r = rPct / 1200, v = Math.pow(1 + r, -n);
 // 취득세: 3천만 신차 = 27,272,727 × 7% = 1,909,090 (10원 미만 절사)
 assert.deepStrictEqual(acqTax(30e6, 'normal'), { tax: 1909090, cut: 0, net: 1909090 });
 assert.strictEqual(acqTax(15e6, 'light').net, 545450 - 545450); // 경차 4% 545,450 → 75만 한도 안이라 0
-assert.strictEqual(acqTax(50e6, 'ev').net, 3181810 - 1400000);  // 전기차 140만 감면
+assert.strictEqual(acqTax(50e6, 'ev').net, 3181810 - 900000);  // 전기차 90만 감면(2027년)
 assert.strictEqual(acqTax(20e6, 'normal', { used: true }).net, 1400000); // 중고차는 거래가격 × 7%
 assert.strictEqual(acqTax(30e6, 'normal', { biz: true }).net, 1090900);  // 렌트(영업용) 4%
 assert.strictEqual(acqTax(15e6, 'light', { biz: true }).net, 545450);    // 영업용 경차는 75만 감면 없음
@@ -20,7 +20,7 @@ near(i.pay, pmt(24e6, 0, 5, 36), '할부 월 납입'); assert.strictEqual(i.loan
 assert.strictEqual(i.outlay, 6e6 + 24e6 + i.totalInt + 1909090);
 // 보조금은 할부 원금에서 빠지고 취득세 과세표준에선 안 빠진다
 const e = installment({ price: 50e6, subsidy: 10e6, down: 0, rate: 5, months: 36, kind: 'ev' });
-assert.strictEqual(e.loan, 40e6); assert.strictEqual(e.tax, 1781810);
+assert.strictEqual(e.loan, 40e6); assert.strictEqual(e.tax, 2281810);
 
 // 운용리스: 3천만, 36개월 6%, 보증금 0, 잔존 50% → 취득원가 31,909,090, 잔존 1,500만
 const l = lease({ price: 30e6, kind: 'normal', months: 36, rate: 6, residualPct: 50 });

@@ -2,11 +2,12 @@
 // 근거: 소득세법 제89조(1세대1주택 비과세)·제95조(장기보유특별공제, 고가주택)·제103조(기본공제)·제104조(세율)·제55조(기본세율),
 //       소득세법 시행령 제154조(보유·거주 요건)·제156조(고가주택 12억)·제160조(고가주택 양도차익), 지방세법 제103조의3(지방소득세 10%)
 const RULES = {
-  updated: '2026-11-01',
+  updated: '2027-01-01',
   highPrice: 1200000000,  // 고가주택 기준 12억 (실거래 양도가액)
   basicCut: 2500000,      // 양도소득 기본공제 연 250만
+  longCut: { from: '2027-01-01', reside: 10, max: 3e9, cut: 25000000 }, // 1세대1주택·거주 10년 이상·양도가 30억 이하: 연 2,500만 (법률 제22151호, 2027.1.1 이후 양도, 특수관계인 거래 제외)
   short: [0.7, 0.6],      // 주택 보유 1년 미만 70%, 2년 미만 60%
-  heavyAdd: { h2: 0.2, h3: 0.3 }, // 조정대상지역 다주택 중과(2026-05-10 이후 양도분, 한시배제 종료)
+  heavyAdd: { h2: 0.2, h3: 0.3 }, // 조정대상지역 다주택 중과(2026-05-10 이후 양도분). 2027년 한시 완화(+5·10%p)는 대상 주택을 정할 시행령 미공포라 미반영
 };
 const BRACKETS = [[1.4e7, .06, 0], [5e7, .15, 1.26e6], [8.8e7, .24, 5.76e6], [1.5e8, .35, 1.544e7], [3e8, .38, 1.994e7], [5e8, .40, 2.594e7], [1e9, .42, 3.594e7], [Infinity, .45, 6.594e7]];
 const progTax = (t, add = 0) => { const [, r, d] = BRACKETS.find(b => t <= b[0]); return Math.max(t * (r + add) - d, 0); };
@@ -47,7 +48,9 @@ function calc(i) {
   out.rate = heavy ? 0 : ltRate(hold, reside, out.table2);          // 중과 대상은 장특공 배제
   out.ltcg = Math.floor(gain * out.rate * ratio);
   out.income = out.taxGain - out.ltcg;
-  out.base = Math.max(out.income - RULES.basicCut, 0);
+  const L = RULES.longCut;
+  out.basic = exempt && i.date >= L.from && reside >= L.reside && i.sale <= L.max ? L.cut : RULES.basicCut;
+  out.base = Math.max(out.income - out.basic, 0);
   const shortTax = hold < 1 ? out.base * RULES.short[0] : hold < 2 ? out.base * RULES.short[1] : 0;
   const t = heavy ? Math.max(progTax(out.base, heavy), shortTax) : hold < 2 ? shortTax : progTax(out.base);
   out.tax = Math.floor(t); out.local = Math.floor(out.tax / 10);

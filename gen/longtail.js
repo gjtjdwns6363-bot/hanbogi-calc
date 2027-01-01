@@ -82,16 +82,16 @@ SAL.forEach((y, i) => {
     const x = salOf(v), lbl = SAL.includes(v) && v !== y ? `<a href="${salHref(v)}">${kr(v)}</a>` : kr(v);
     return `<tr${v === y ? ' class="me"' : ''}><td>${lbl}</td><td class="n">${won(x.net)}</td><td class="n">${won(x.net * 12)}</td></tr>`; }).join('');
   const rate = (1 - r.net * 12 / (y * 1e4)) * 100;
-  const title = `연봉 ${kr(y, true)} 실수령액 2026 — 월 ${manw(r.net).replace('약 ', '')} (4대보험·세금 공제)`;
+  const title = `연봉 ${kr(y, true)} 실수령액 2027 — 월 ${manw(r.net).replace('약 ', '')} (4대보험·세금 공제)`;
   write(salHref(y), page({
     url: salHref(y), title, noindex: y % SAL_STEP > 0,
-    desc: `연봉 ${name}이면 2026년 기준 4대보험과 소득세를 빼고 월 ${won(r.net)}, 1년에 ${won(r.net * 12)}을 받아요. 공제 항목별 금액, 부양가족 1~4명·비과세 식대 유무에 따른 실수령액 비교.`,
-    body: `<h1>연봉 ${name} 실수령액 (2026년)</h1>
+    desc: `연봉 ${name}이면 2027년 기준 4대보험과 소득세를 빼고 월 ${won(r.net)}, 1년에 ${won(r.net * 12)}을 받아요. 공제 항목별 금액, 부양가족 1~4명·비과세 식대 유무에 따른 실수령액 비교.`,
+    body: `<h1>연봉 ${name} 실수령액 (2027년)</h1>
 <p class="lead">연봉 ${name}은 세전 월급 ${won(gross)}이에요. 국민연금·건강보험·장기요양·고용보험과 소득세·지방소득세를 빼면 <b>매달 ${won(r.net)}</b>이 통장에 들어와요. (비과세 식대 월 20만원, 공제대상가족 본인 1명 기준)</p>
 <div class="card">
 <div>월 실수령액</div><div class="big" id="rnet">${won(r.net)}</div>
 <p>연 실수령액 <b id="ryear">${won(r.net * 12)}</b> · 연봉 대비 공제율 약 ${rate.toFixed(1)}%</p>
-<table>${row('세전 월급', gross, '연봉 ÷ 12')}${row('국민연금', r.pension, '4.75%')}${row('건강보험', r.health, '3.595%')}${row('장기요양', r.care, '건보료의 13.14%')}${row('고용보험', r.employ, '0.9%')}${row('소득세', r.income, '간이세액표')}${row('지방소득세', r.local, '소득세의 10%')}<tr><th>공제 합계</th><td class="n"><b>${won(r.total)}</b></td></tr><tr><th>월 실수령액</th><td class="n"><b>${won(r.net)}</b></td></tr></table>
+<table>${row('세전 월급', gross, '연봉 ÷ 12')}${row('국민연금', r.pension, '5%')}${row('건강보험', r.health, '3.595%')}${row('장기요양', r.care, '건보료의 13.90%')}${row('고용보험', r.employ, '1.0%')}${row('소득세', r.income, '간이세액표')}${row('지방소득세', r.local, '소득세의 10%')}<tr><th>공제 합계</th><td class="n"><b>${won(r.total)}</b></td></tr><tr><th>월 실수령액</th><td class="n"><b>${won(r.net)}</b></td></tr></table>
 </div>
 <a class="cta" href="/salary/?amt=${y}">내 조건(가족 수·비과세)으로 다시 계산하기 →</a>
 
@@ -108,21 +108,21 @@ SAL.forEach((y, i) => {
 
 <h2>어떻게 계산했나요</h2>
 <div class="card">
-<p>연봉 ${name}을 12로 나눈 ${won(gross)}에서 비과세 20만원을 뺀 ${won(r.taxable)}을 보수월액으로 보고 4대보험 근로자 부담분을 계산했어요. 국민연금은 기준소득월액(천 원 미만 버림, 하한 41만·상한 659만원) × 4.75%, 건강보험 3.595%, 장기요양은 건강보험료의 13.14%, 고용보험 0.9%예요. 소득세는 소득세법 시행령 별표2 간이세액표에서 월급여 ${won(r.taxable)}·가족 1명 칸의 금액이고, 지방소득세는 그 10%예요. 10원 미만은 버렸어요.</p>
-<p class="hint">기준일 ${ymd(RATE.updated)}. 근거: 소득세법 시행령 [별표 2] 근로소득 간이세액표(2026. 2. 27. 개정, 2026. 3. 1. 이후 원천징수분), 국민연금 보험료율 9.5%(2026년)·기준소득월액 상·하한액(2026.7~2027.6), 국민건강보험 2026년 보험료율(건강 7.19%, 장기요양 0.9448%), 고용보험 실업급여 보험료율 1.8%(근로자 0.9%). 매달 떼는 소득세는 미리 내는 세금이라 연말정산에서 환급받거나 더 낼 수 있어요.</p>
+<p>연봉 ${name}을 12로 나눈 ${won(gross)}에서 비과세 20만원을 뺀 ${won(r.taxable)}을 보수월액으로 보고 4대보험 근로자 부담분을 계산했어요. 국민연금은 기준소득월액(천 원 미만 버림, 하한 41만·상한 659만원) × 5%, 건강보험 3.595%, 장기요양은 건강보험료의 13.90%, 고용보험 1.0%예요. 소득세는 소득세법 시행령 별표2 간이세액표에서 월급여 ${won(r.taxable)}·가족 1명 칸의 금액이고, 지방소득세는 그 10%예요. 10원 미만은 버렸어요.</p>
+<p class="hint">기준일 ${ymd(RATE.updated)}. 근거: 소득세법 시행령 [별표 2] 근로소득 간이세액표(2026. 2. 27. 개정, 2026. 3. 1. 이후 원천징수분), 국민연금 보험료율 10%(2027년)·기준소득월액 상·하한액(2026.7~2027.6), 국민건강보험 2027년 보험료율(건강 7.19%, 장기요양 0.9994%), 고용보험 실업급여 보험료율 2.0%(근로자 1.0%). 매달 떼는 소득세는 미리 내는 세금이라 연말정산에서 환급받거나 더 낼 수 있어요.</p>
 </div>
 ${nav(SAL, i, salHref, kr, '/salary/list/', '연봉별 전체 표')}
 <p>🧮 함께 쓰는 계산기: <a href="/salary/">연봉 실수령액 계산기</a> · <a href="/severance/">퇴직금 계산기</a> · <a href="/year-end-tax/">연말정산 환급 계산기</a></p>`
   }));
 });
 write('/salary/list/', page({
-  url: '/salary/list/', title: '연봉별 실수령액 표 2026 — 2,000만원~1억 5,000만원 (100만원 단위)',
-  desc: '연봉 2,000만원부터 1억 5,000만원까지 100만원 단위로 2026년 월 실수령액·연 실수령액·월 공제액을 한 표에 정리했어요. 4대보험 요율·간이세액표 원문 기준.',
-  body: `<h1>연봉별 실수령액 표 (2026년)</h1>
+  url: '/salary/list/', title: '연봉별 실수령액 표 2027 — 2,000만원~1억 5,000만원 (100만원 단위)',
+  desc: '연봉 2,000만원부터 1억 5,000만원까지 100만원 단위로 2027년 월 실수령액·연 실수령액·월 공제액을 한 표에 정리했어요. 4대보험 요율·간이세액표 원문 기준.',
+  body: `<h1>연봉별 실수령액 표 (2027년)</h1>
 <p class="lead">연봉 2,000만원부터 1억 5,000만원까지 100만원 단위 실수령액이에요. 비과세 식대 월 20만원, 공제대상가족 본인 1명 기준이고, 연봉을 누르면 부양가족·비과세별 비교와 공제 항목을 볼 수 있어요.</p>
 <a class="cta" href="/salary/">내 조건으로 직접 계산하기 →</a>
 <div class="card"><div style="overflow-x:auto"><table><tr><th>연봉</th><th class="n">월 공제</th><th class="n">월 실수령</th><th class="n">연 실수령</th></tr>${SAL.map(y => { const r = salOf(y); return `<tr><td><a href="${salHref(y)}">${kr(y)}</a></td><td class="n">${won(r.total)}</td><td class="n">${won(r.net)}</td><td class="n">${won(r.net * 12)}</td></tr>`; }).join('')}</table></div>
-<p class="hint">기준일 ${ymd(RATE.updated)}. 국민연금 4.75%(기준소득월액 상한 659만원), 건강보험 3.595%, 장기요양 건보료의 13.14%, 고용보험 0.9%, 소득세는 소득세법 시행령 별표2 간이세액표(2026. 2. 27. 개정).</p></div>`
+<p class="hint">기준일 ${ymd(RATE.updated)}. 국민연금 5%(기준소득월액 상한 659만원), 건강보험 3.595%, 장기요양 건보료의 13.90%, 고용보험 1.0%, 소득세는 소득세법 시행령 별표2 간이세액표(2026. 2. 27. 개정).</p></div>`
 }));
 
 // ---------- 2. 집값별 아파트 취득세 ----------
@@ -147,9 +147,9 @@ ACQ.forEach((m, i) => {
   const f = acqOf(m, { first: true });
   write(acqHref(m), page({
     url: acqHref(m),
-    title: `${name} 아파트 취득세 2026 — 1주택 ${manw(r.total)} (교육세·농특세 포함)`,
+    title: `${name} 아파트 취득세 2027 — 1주택 ${manw(r.total)} (교육세·농특세 포함)`,
     desc: `${name} 아파트를 살 때 취득세·지방교육세·농특세 합계는 1주택 85㎡ 이하 ${won(r.total)}, 85㎡ 초과 ${won(rb.total)}이에요. 생애최초 감면, 2주택·3주택 조정대상지역 중과 금액까지 비교.`,
-    body: `<h1>${name} 아파트 취득세 (2026년)</h1>
+    body: `<h1>${name} 아파트 취득세 (2027년)</h1>
 <p class="lead">${name} 아파트를 사서 1주택이 되면 취득세율은 ${pct(r.rate)}이고, 지방교육세까지 합친 세금은 <b>전용 85㎡ 이하 ${won(r.total)}</b>, 85㎡ 초과는 농어촌특별세가 붙어 ${won(rb.total)}이에요.</p>
 <div class="card">
 <div>1주택 · 85㎡ 이하 세금 합계</div><div class="big" id="rtotal">${won(r.total)}</div>
@@ -177,9 +177,9 @@ ${HOME_LINK}`
 });
 
 write('/acquisition-tax/list/', page({
-  url: '/acquisition-tax/list/', title: '집값별 아파트 취득세 표 2026 — 1억~20억 (1주택·다주택 중과)',
-  desc: '아파트 1억부터 20억까지 집값별 2026년 취득세·지방교육세·농특세 합계를 1주택 85㎡ 이하·초과, 조정대상지역 2주택 중과로 나눠 한 표에 정리했어요.',
-  body: `<h1>집값별 아파트 취득세 표 (2026년)</h1>
+  url: '/acquisition-tax/list/', title: '집값별 아파트 취득세 표 2027 — 1억~20억 (1주택·다주택 중과)',
+  desc: '아파트 1억부터 20억까지 집값별 2027년 취득세·지방교육세·농특세 합계를 1주택 85㎡ 이하·초과, 조정대상지역 2주택 중과로 나눠 한 표에 정리했어요.',
+  body: `<h1>집값별 아파트 취득세 표 (2027년)</h1>
 <p class="lead">1억~10억은 5천만원 단위, 10억~20억은 1억 단위예요. 금액은 취득세 + 지방교육세 + 농어촌특별세 합계이고, 집값을 누르면 생애최초 감면·3주택 중과까지 볼 수 있어요.</p>
 <a class="cta" href="/acquisition-tax/">내 조건으로 직접 계산하기 →</a>
 <div class="card"><div style="overflow-x:auto"><table><tr><th>집값</th><th class="n">1주택 85㎡ 이하</th><th class="n">1주택 85㎡ 초과</th><th class="n">조정 2주택</th></tr>${ACQ.map(m => `<tr><td><a href="${acqHref(m)}">${kr(m, true)}</a></td><td class="n">${won(acqOf(m).total)}</td><td class="n">${won(acqOf(m, { big: true }).total)}</td><td class="n">${won(acqOf(m, { houses: 2, adjusted: true }).total)}</td></tr>`).join('')}</table></div>
@@ -192,7 +192,7 @@ const HRS = []; for (let h = 10; h <= 40; h++) HRS.push(h);
 const hrOf = (h, wage = HOURLY.wage) => weekPay({ days: Array(5).fill({ start: 540, end: 540 + h * 12, brk: 0 }), wage });
 const hrHref = h => `/hourly/week-${h}/`;
 HRS.forEach((h, i) => {
-  const r = hrOf(h), r27 = hrOf(h, HOURLY.wage2027), biz = deduct(r.month, 'biz');
+  const r = hrOf(h), biz = deduct(r.month, 'biz');
   const row = (k, v, s) => `<tr><th>${k}</th><td class="n">${v}${s ? ` <span class="sub">${s}</span>` : ''}</td></tr>`;
   const cmp = [-3, -2, -1, 0, 1, 2, 3].map(d => h + d).filter(v => v >= 1 && v <= 52).map(v => { const x = hrOf(v);
     return `<tr${v === h ? ' class="me"' : ''}><td>${HRS.includes(v) && v !== h ? `<a href="${hrHref(v)}">주 ${v}시간</a>` : `주 ${v}시간`}</td><td>${x.juhuOk ? '✅' : '❌'}</td><td class="n">${won(x.month)}</td><td class="n">${won(deduct(x.month, 'biz').net)}</td></tr>`; }).join('');
@@ -201,14 +201,14 @@ HRS.forEach((h, i) => {
     : `주 15시간 미만이라 주휴수당이 없어요(근로기준법 제18조제3항). 주 15시간으로 늘리면 주휴수당 ${won(r15.juhu)}이 붙어 월급이 ${won(r15.month)}이 돼요.`;
   write(hrHref(h), page({
     url: hrHref(h), noindex: h % HRS_STEP > 0,
-    title: `주 ${h}시간 알바 월급 2026 — ${r.juhuOk ? '주휴수당 포함' : '주휴수당 없이'} ${manw(r.month)}`,
-    desc: `2026년 최저시급 ${won(HOURLY.wage)}으로 주 ${h}시간 일하면 주급 ${won(r.weekJ)}, 월급 ${won(r.month)}(4.345주)이에요. 주휴수당 ${r.juhuOk ? won(r.juhu) + ' 포함' : '미해당'}, 3.3% 공제 후 ${won(biz.net)}, 2027년 시급 기준 금액까지.`,
-    body: `<h1>주 ${h}시간 알바 월급 (2026년 최저시급)</h1>
+    title: `주 ${h}시간 알바 월급 2027 — ${r.juhuOk ? '주휴수당 포함' : '주휴수당 없이'} ${manw(r.month)}`,
+    desc: `2027년 최저시급 ${won(HOURLY.wage)}으로 주 ${h}시간 일하면 주급 ${won(r.weekJ)}, 월급 ${won(r.month)}(4.345주)이에요. 주휴수당 ${r.juhuOk ? won(r.juhu) + ' 포함' : '미해당'}, 2.2% 공제 후 ${won(biz.net)}.`,
+    body: `<h1>주 ${h}시간 알바 월급 (2027년 최저시급)</h1>
 <p class="lead">최저시급 ${won(HOURLY.wage)}으로 주 ${h}시간 일하면 ${r.juhuOk ? '주휴수당을 포함해' : '주휴수당 없이'} <b>한 달 ${won(r.month)}</b>(세전)을 받아요.</p>
 <div class="card">
 <p class="jn" style="font-weight:700;color:var(--${r.juhuOk ? 'ok' : 'accent'})">${r.juhuOk ? '✅ 주휴수당 받아요' : '❌ 주휴수당 없어요'}</p>
 <div>월 예상 급여 (세전)</div><div class="big" id="rmonth">${won(r.month)}</div>
-<table>${row('기본 주급', won(r.base), hm(r.work) + ' × ' + won(HOURLY.wage))}${row('주휴수당 (주)', won(r.juhu), r.juhuOk ? `${h} ÷ 40 × 8시간분` : '15시간 미만 미지급')}${row('주급 합계', '<b>' + won(r.weekJ) + '</b>')}${row('월급 (세전)', '<b>' + won(r.month) + '</b>', '주급 × 4.345주')}${row('3.3% 떼면', won(biz.net), `소득세 ${won(biz.income)} + 지방세 ${won(biz.local)}`)}${row('2027년 시급 ' + won(HOURLY.wage2027) + ' 기준', won(r27.month), '2027.1.1부터')}</table>
+<table>${row('기본 주급', won(r.base), hm(r.work) + ' × ' + won(HOURLY.wage))}${row('주휴수당 (주)', won(r.juhu), r.juhuOk ? `${h} ÷ 40 × 8시간분` : '15시간 미만 미지급')}${row('주급 합계', '<b>' + won(r.weekJ) + '</b>')}${row('월급 (세전)', '<b>' + won(r.month) + '</b>', '주급 × 4.345주')}${row('2.2% 떼면', won(biz.net), `소득세 ${won(biz.income)} + 지방세 ${won(biz.local)}`)}</table>
 </div>
 <a class="cta" href="/hourly/?h=${h}">내 시급·출퇴근 시간으로 계산하기 →</a>
 
@@ -216,25 +216,25 @@ HRS.forEach((h, i) => {
 <div class="card"><p>${juhuTxt}</p><p class="hint">주휴수당은 1주 소정근로일을 모두 나왔을 때만 받아요. 결근한 주에는 그 주 주휴수당이 없어요.</p></div>
 
 <h2>근무시간 1~3시간 차이 비교</h2>
-<div class="card"><div style="overflow-x:auto"><table><tr><th>주 근무</th><th>주휴</th><th class="n">월급 (세전)</th><th class="n">3.3% 후</th></tr>${cmp}</table></div></div>
+<div class="card"><div style="overflow-x:auto"><table><tr><th>주 근무</th><th>주휴</th><th class="n">월급 (세전)</th><th class="n">2.2% 후</th></tr>${cmp}</table></div></div>
 
 <h2>어떻게 계산했나요</h2>
 <div class="card">
-<p>주 5일, 하루 ${hm(h * 12)}씩(휴게 제외, 야간 없음) 일한다고 보고 계산했어요. 하루 8시간·주 40시간 이하라 요일 배치가 달라도 금액은 같아요. 기본 주급은 ${h}시간 × 시급, 주휴수당은 (주 소정근로시간 ÷ 40) × 8 × 시급이고, 월급은 주급 × 4.345주(365일 ÷ 7 ÷ 12)예요. 3.3%는 사업소득 원천징수 3%와 지방소득세 0.3%이고 10원 미만은 버렸어요.</p>
-<p class="hint">기준일 ${ymd(HOURLY.updated)}. 근거: 고용노동부 고시 제2025-47호(2026년 최저임금 시간급 10,320원), 고용노동부 고시 제2026-60호(2027년 10,700원), 근로기준법 제18조제3항(주 15시간 미만 주휴 제외)·제50조·제55조제1항, 같은 법 시행령 별표2, 소득세법 제129조제1항제3호. 실제 월급은 그달 근무일 수에 따라 달라요.</p>
+<p>주 5일, 하루 ${hm(h * 12)}씩(휴게 제외, 야간 없음) 일한다고 보고 계산했어요. 하루 8시간·주 40시간 이하라 요일 배치가 달라도 금액은 같아요. 기본 주급은 ${h}시간 × 시급, 주휴수당은 (주 소정근로시간 ÷ 40) × 8 × 시급이고, 월급은 주급 × 4.345주(365일 ÷ 7 ÷ 12)예요. 2.2%는 사업소득 원천징수 2%와 지방소득세 0.2%(2027년 1월 1일 지급분부터, 그 전은 3.3%)이고 10원 미만은 버렸어요.</p>
+<p class="hint">기준일 ${ymd(HOURLY.updated)}. 근거: 고용노동부 고시 제2026-60호(2027년 최저임금 시간급 10,700원), 근로기준법 제18조제3항(주 15시간 미만 주휴 제외)·제50조·제55조제1항, 같은 법 시행령 별표2, 소득세법 제129조제1항제3호. 실제 월급은 그달 근무일 수에 따라 달라요.</p>
 </div>
 ${nav(HRS, i, hrHref, v => `주 ${v}시간`, '/hourly/list/', '근무시간별 전체 표')}
 <p>🧮 함께 쓰는 계산기: <a href="/hourly/">알바 시급·주휴수당 계산기</a> · <a href="/salary/">연봉 실수령액 계산기</a> · <a href="/unemployment/">실업급여 계산기</a></p>`
   }));
 });
 write('/hourly/list/', page({
-  url: '/hourly/list/', title: '주 근무시간별 알바 월급 표 2026 — 주 10~40시간 (주휴수당 포함)',
-  desc: `2026년 최저시급 ${won(HOURLY.wage)} 기준 주 10시간부터 40시간까지 1시간 단위로 주휴수당, 주급, 월급(4.345주), 3.3% 공제 후 금액을 한 표에 정리했어요.`,
-  body: `<h1>주 근무시간별 알바 월급 표 (2026년)</h1>
-<p class="lead">최저시급 ${won(HOURLY.wage)}, 개근·야간 없음 기준이에요. 주 15시간부터 주휴수당이 붙어요. 시간을 누르면 자세한 계산과 2027년 시급 기준 금액을 볼 수 있어요.</p>
+  url: '/hourly/list/', title: '주 근무시간별 알바 월급 표 2027 — 주 10~40시간 (주휴수당 포함)',
+  desc: `2027년 최저시급 ${won(HOURLY.wage)} 기준 주 10시간부터 40시간까지 1시간 단위로 주휴수당, 주급, 월급(4.345주), 2.2% 공제 후 금액을 한 표에 정리했어요.`,
+  body: `<h1>주 근무시간별 알바 월급 표 (2027년)</h1>
+<p class="lead">최저시급 ${won(HOURLY.wage)}, 개근·야간 없음 기준이에요. 주 15시간부터 주휴수당이 붙어요. 시간을 누르면 자세한 계산을 볼 수 있어요.</p>
 <a class="cta" href="/hourly/">내 시급·근무시간으로 직접 계산하기 →</a>
-<div class="card"><div style="overflow-x:auto"><table><tr><th>주 근무</th><th class="n">주휴수당(주)</th><th class="n">주급</th><th class="n">월급</th><th class="n">3.3% 후</th></tr>${HRS.map(h => { const r = hrOf(h); return `<tr><td><a href="${hrHref(h)}">${h}시간</a></td><td class="n">${won(r.juhu)}</td><td class="n">${won(r.weekJ)}</td><td class="n">${won(r.month)}</td><td class="n">${won(deduct(r.month, 'biz').net)}</td></tr>`; }).join('')}</table></div>
-<p class="hint">기준일 ${ymd(HOURLY.updated)}. 월급 = 주급 × 4.345주. 근거: 고용노동부 고시 제2025-47호, 근로기준법 제18조제3항·제55조.</p></div>`
+<div class="card"><div style="overflow-x:auto"><table><tr><th>주 근무</th><th class="n">주휴수당(주)</th><th class="n">주급</th><th class="n">월급</th><th class="n">2.2% 후</th></tr>${HRS.map(h => { const r = hrOf(h); return `<tr><td><a href="${hrHref(h)}">${h}시간</a></td><td class="n">${won(r.juhu)}</td><td class="n">${won(r.weekJ)}</td><td class="n">${won(r.month)}</td><td class="n">${won(deduct(r.month, 'biz').net)}</td></tr>`; }).join('')}</table></div>
+<p class="hint">기준일 ${ymd(HOURLY.updated)}. 월급 = 주급 × 4.345주. 근거: 고용노동부 고시 제2026-60호, 근로기준법 제18조제3항·제55조.</p></div>`
 }));
 
 // ---------- 4. 금액별 중개수수료 ----------
@@ -254,9 +254,9 @@ const brkHref = (deal, m) => `/brokerage/${deal}-${m}/`;
     const who = deal === 'sale' ? '매도인과 매수인' : '임대인과 임차인';
     write(brkHref(deal, m), page({
       url: brkHref(deal, m),
-      title: `${name} ${tn} 복비 2026 — 상한 ${manw(r.fee)} (부가세 포함 ${manw(r.total)})`,
+      title: `${name} ${tn} 복비 2027 — 상한 ${manw(r.fee)} (부가세 포함 ${manw(r.total)})`,
       desc: `${name} 주택 ${dn} 중개수수료(복비) 법정 상한은 요율 ${pct(r.rate)}로 ${won(r.fee)}, 부가세 10% 포함 ${won(r.total)}이에요. 오피스텔일 때 금액과 비슷한 ${dn}가 복비까지 비교.`,
-      body: `<h1>${name} ${tn} 복비 (중개수수료, 2026년)</h1>
+      body: `<h1>${name} ${tn} 복비 (중개수수료, 2027년)</h1>
 <p class="lead">${dn}가 ${name} 주택의 중개보수 상한은 <b>${won(r.fee)}</b>이에요. 중개사무소가 일반과세자면 부가세 10%가 붙어 ${won(r.total)}까지 낼 수 있어요. ${who}이 각각 내는 금액이에요.</p>
 <div class="card">
 <div>중개보수 상한 (부가세 별도)</div><div class="big" id="rfee">${won(r.fee)}</div>
@@ -281,9 +281,9 @@ ${HOME_LINK}`
 });
 const brkList = (deal, LIST) => `<div style="overflow-x:auto"><table><tr><th>금액</th><th class="n">요율</th><th class="n">상한</th><th class="n">부가세 포함</th></tr>${LIST.map(m => { const r = brkOf(deal, m); return `<tr><td><a href="${brkHref(deal, m)}">${kr(m, true)}</a></td><td class="n">${pct(r.rate)}</td><td class="n">${won(r.fee)}</td><td class="n">${won(r.total)}</td></tr>`; }).join('')}</table></div>`;
 write('/brokerage/list/', page({
-  url: '/brokerage/list/', title: '금액별 복비(중개수수료) 표 2026 — 매매 1억~20억·전세 5천만~10억',
-  desc: '주택 매매 1억~20억, 전세 5천만~10억 금액별 2026년 중개수수료(복비) 법정 상한과 부가세 포함 금액을 한 표에 정리했어요. 공인중개사법 시행규칙 별표1 기준.',
-  body: `<h1>금액별 복비(중개수수료) 표 (2026년)</h1>
+  url: '/brokerage/list/', title: '금액별 복비(중개수수료) 표 2027 — 매매 1억~20억·전세 5천만~10억',
+  desc: '주택 매매 1억~20억, 전세 5천만~10억 금액별 2027년 중개수수료(복비) 법정 상한과 부가세 포함 금액을 한 표에 정리했어요. 공인중개사법 시행규칙 별표1 기준.',
+  body: `<h1>금액별 복비(중개수수료) 표 (2027년)</h1>
 <p class="lead">주택 매매·전세의 법정 중개보수 상한이에요. 매도인·매수인(임대인·임차인)이 각각 내는 금액이고, 금액을 누르면 오피스텔일 때 금액과 계산 근거를 볼 수 있어요.</p>
 <a class="cta" href="/brokerage/">월세·오피스텔 등 직접 계산하기 →</a>
 <h2>주택 매매</h2><div class="card">${brkList('sale', BRK_SALE)}</div>

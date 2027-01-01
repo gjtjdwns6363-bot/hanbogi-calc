@@ -1,16 +1,15 @@
-// 알바 시급·주휴수당 계산 (2026년 9월 기준). 시간은 모두 '분' 정수로 계산해 10분 단위 오차가 없게 한다.
+// 알바 시급·주휴수당 계산 (2027년 1월 기준). 시간은 모두 '분' 정수로 계산해 10분 단위 오차가 없게 한다.
 // 브라우저에서는 /salary/table.js, /salary/calc.js(4대보험·간이세액표 net)를 먼저 불러온다.
 const HOURLY = {
-  updated: '2026-09-26',
-  wage: 10320,          // 2026년 최저임금 시간급 (고용노동부 고시 제2025-47호, 2026.1.1~12.31)
-  wage2027: 10700,      // 2027년 최저임금 시간급 (고용노동부 고시 제2026-60호, 2027.1.1 시행)
+  updated: '2027-01-01',
+  wage: 10700,          // 2027년 최저임금 시간급 (고용노동부 고시 제2026-60호, 2027.1.1~12.31)
   weekToMonth: 4.345,   // 한 달 평균 주 수 (365 ÷ 7 ÷ 12)
   juhuMin: 15 * 60,     // 주휴 대상: 1주 소정근로시간 15시간 이상 (근로기준법 제18조제3항)
   weekCap: 40 * 60,     // 법정근로시간 1주 40시간 (제50조제1항) — 주휴 산정 상한
   dayCap: 8 * 60,       // 1일 8시간 (제50조제2항) — 넘는 시간은 연장근로
   plus: 0.5,            // 연장·야간·휴일(8시간 이내) 가산 50%, 휴일 8시간 초과 100% (제56조)
   probation: 0.9,       // 수습 3개월 이내(1년 이상 계약)는 최저임금의 90% 가능 — 최저임금법 제5조제2항·시행령 제3조 (법제처, 2026-09-27 확인). 단순노무직 제외(법 제5조제2항 단서)
-  biz: 0.03, local: 0.1 // 사업소득 원천징수 3% (소득세법 제129조제1항제3호) + 지방소득세 10% = 3.3%
+  biz: 0.02, local: 0.1 // 사업소득(인적용역) 원천징수 2% (소득세법 제129조제1항제3호, 2027.1.1 지급분부터 3%→2%) + 지방소득세 10% = 2.2%
 };
 const salaryNet = typeof net !== 'undefined' ? net : require('../salary/calc.js').net;
 const cut10 = v => Math.floor(Math.round(v * 100) / 1000) * 10; // 10원 미만 절사
@@ -66,14 +65,14 @@ function periodPay({ days = null, totalMin = 0, weeks = 1, wage = HOURLY.wage, h
     total: base + prem + juhuWeek * weeks, weeks };
 }
 
-// 세금: none | biz(3.3%) | ins(4대보험 + 근로소득 간이세액표, 본인 1명)
+// 세금: none | biz(2.2%) | ins(4대보험 + 근로소득 간이세액표, 본인 1명)
 function deduct(month, mode) {
   const g = Math.round(month);
   if (mode === 'biz') { const income = cut10(g * HOURLY.biz), local = cut10(income * HOURLY.local); return { income, local, total: income + local, net: g - income - local }; }
   if (mode === 'ins') return salaryNet({ gross: g });
   return { total: 0, net: g };
 }
-// 같은 세전 금액을 공제 없음·3.3%·4대보험으로 뗐을 때 비교
+// 같은 세전 금액을 공제 없음·2.2%·4대보험으로 뗐을 때 비교
 const compareTax = month => ({ none: deduct(month, 'none'), biz: deduct(month, 'biz'), ins: deduct(month, 'ins') });
 const hm = m => (m >= 60 ? Math.floor(m / 60) + '시간' : '') + (m % 60 ? (m >= 60 ? ' ' : '') + m % 60 + '분' : m ? '' : '0시간');
 

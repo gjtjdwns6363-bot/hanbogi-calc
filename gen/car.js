@@ -68,10 +68,10 @@ M.forEach(m => {
   const url = `/car/${m.slug}/`, ev = m.trims.some(t => t.fuel === '전기'), min = Math.min(...m.trims.map(t => t.price)), max = Math.max(...m.trims.map(t => t.price));
   const base = m.trims.find(t => t.price === min), range = min === max ? manw(min) : `${manw(min)}~${manw(max)}`;
   const e0 = est(m, base, ev && subOf(base, SEOUL) ? subOf(base, SEOUL).nat + subOf(base, SEOUL).loc : 0);
-  const title = ev ? `${m.model} 보조금·실구매가 2026 (지역별) — 트림별 가격·할부·리스 월 납입금`
-                   : `${m.model} 할부·리스·장기렌트 월 납입금 2026 — 트림별 가격`;
-  const desc = ev ? `${m.maker} ${m.model} 2026 트림별 가격(${range})과 시·도별 전기차 보조금(국고+지자체)을 뺀 실구매가, 36개월 할부·리스·장기렌트 예상 월 납입금을 정리했어요.`
-                  : `${m.maker} ${m.model} 2026 트림별 가격(${range})과 36개월 할부 월 ${manw(e0.i.pay)}부터, 운용리스·장기렌트 예상 월 납입금과 취득세를 한 표로 정리했어요.`;
+  const title = ev ? `${m.model} 보조금·실구매가 2027 (지역별) — 트림별 가격·할부·리스 월 납입금`
+                   : `${m.model} 할부·리스·장기렌트 월 납입금 2027 — 트림별 가격`;
+  const desc = ev ? `${m.maker} ${m.model} 2027 트림별 가격(${range})과 시·도별 전기차 보조금(국고+지자체, 2026년 단가)을 뺀 실구매가, 36개월 할부·리스·장기렌트 예상 월 납입금을 정리했어요.`
+                  : `${m.maker} ${m.model} 2027 트림별 가격(${range})과 36개월 할부 월 ${manw(e0.i.pay)}부터, 운용리스·장기렌트 예상 월 납입금과 취득세를 한 표로 정리했어요.`;
   const trows = m.trims.map((t, j) => { const sb = ev ? subOf(t, SEOUL) : null, e = est(m, t, sb ? sb.nat + sb.loc : 0);
     return `<tr><td><a href="/car/?model=${m.slug}&amp;trim=${j}">${esc(t.name)}</a> <span class="sub">${t.fuel}</span></td><td class="n">${manw(t.price)}</td>${ev ? `<td class="n">${sb ? manw(t.price - sb.nat - sb.loc) : '—'}</td>` : ''}<td class="n" id="i${j}">${won(e.i.pay)}</td><td class="n">${won(e.l.pay)}</td><td class="n">${won(e.r.pay)}</td></tr>`; }).join('');
   let evHtml = '';
@@ -79,12 +79,12 @@ M.forEach(m => {
     const t = m.trims.find(x => kIdx(x) >= 0);
     evHtml = t ? `<h2>시·도별 보조금·실구매가 (${esc(t.name)})</h2>
 <div class="card"><div style="overflow-x:auto"><table><tr><th>지역</th><th class="n">국고</th><th class="n">지자체</th><th class="n">실구매가</th></tr>${SIDO.map(r => { const s = subOf(t, r); return `<tr><td>${r[0]}${r[1] !== r[0] ? ` <span class="sub">${r[1]}</span>` : ''}</td><td class="n">${manw(s.nat)}</td><td class="n">${s.none ? '미등재' : manw(s.loc)}</td><td class="n"><b>${manw(t.price - s.nat - s.loc)}</b></td></tr>`; }).join('')}</table></div>
-<p class="hint">실구매가 = 판매가 ${manw(t.price)} − 국고 − 지자체 보조금(취득세·옵션 제외). 휠 크기·옵션에 따라 보조금이 몇만 원 다를 수 있고, 미등재는 그 지역 공고에 이 차종이 없다는 뜻이에요. 시·군마다 지자체 보조금이 달라요. 사는 시·군 금액은 <a href="/car/?model=${m.slug}&amp;trim=${m.trims.indexOf(t)}">계산기</a>에서 고르면 나와요. 기준일 ${ymd(S.asOf)}, 출처: <a href="${S.src}" rel="nofollow noopener" target="_blank">환경부 무공해차 통합누리집</a>. 지자체 예산이 소진되면 받을 수 없고, 차상위·청년 첫차·다자녀 추가 지원은 빠진 금액이에요.</p></div>`
+<p class="hint">실구매가 = 판매가 ${manw(t.price)} − 국고 − 지자체 보조금(취득세·옵션 제외). 휠 크기·옵션에 따라 보조금이 몇만 원 다를 수 있고, 미등재는 그 지역 공고에 이 차종이 없다는 뜻이에요. 시·군마다 지자체 보조금이 달라요. 사는 시·군 금액은 <a href="/car/?model=${m.slug}&amp;trim=${m.trims.indexOf(t)}">계산기</a>에서 고르면 나와요. 2027년 보조금은 아직 공고되지 않아 2026년 금액이에요(기준일 ${ymd(S.asOf)}). 출처: <a href="${S.src}" rel="nofollow noopener" target="_blank">환경부 무공해차 통합누리집</a>. 지자체 예산이 소진되면 받을 수 없고, 차상위·청년 첫차·다자녀 추가 지원은 빠진 금액이에요.</p></div>`
       : `<h2>전기차 보조금</h2><div class="card"><p>이 차종은 ${ymd(S.asOf)} 기준 무공해차 통합누리집 보조금 표에서 찾지 못했어요. <a href="${S.src}" rel="nofollow noopener" target="_blank">통합누리집</a>에서 직접 확인하세요.</p></div>`;
   }
   const same = M.filter(x => x.maker === m.maker && x !== m).map(x => `<a href="/car/${x.slug}/">${esc(x.model)}</a>`).join(' · ');
   out.push([url, page({ url, title, desc, noindex: thinCar(m), crumb: [['차종별 가격표', '/car/list/'], [m.model, url]], body:
-`<h1>${esc(m.maker)} ${esc(m.model)} ${ev ? '보조금·실구매가와 ' : ''}할부·리스·렌트 월 납입금 (2026)</h1>
+`<h1>${esc(m.maker)} ${esc(m.model)} ${ev ? '보조금·실구매가와 ' : ''}할부·리스·렌트 월 납입금 (2027)</h1>
 <p class="lead">${esc(m.maker)} 공식 가격표 기준 ${m.model} 트림별 가격은 <b>${range}</b>이에요. ${ev ? '서울 기준 보조금을 빼면 ' + (subOf(base, SEOUL) ? `기본 트림 실구매가는 약 <b>${manw(base.price - subOf(base, SEOUL).nat - subOf(base, SEOUL).loc)}</b>이고, ` : '') : ''}36개월 할부(선수금 ${DOWN}%) 월 납입금은 약 <b>${manw(e0.i.pay)}</b>부터예요.</p>
 <a class="cta" href="/car/?model=${m.slug}">${esc(m.model)} 조건 바꿔 계산하기 →</a>
 <h2>트림별 가격과 월 납입금 <span class="hint">예상치(회사별 견적과 다름)</span></h2>
@@ -101,9 +101,9 @@ ${evHtml}
 // 목록
 const makers = [...new Set(M.map(m => m.maker))];
 out.push(['/car/list/', page({ url: '/car/list/', crumb: [['차종별 가격표', '/car/list/']],
-  title: '차종별 신차 가격표 2026 — 현대·기아·제네시스·수입차 트림별 가격·월 납입금',
-  desc: `현대·기아·제네시스·KGM·르노코리아·쉐보레와 인기 수입차 ${M.length}개 차종의 2026 공식 판매가와 할부·리스·장기렌트 예상 월 납입금, 전기차 지역별 보조금을 차종별로 정리했어요.`,
-  body: `<h1>차종별 신차 가격표 (2026년)</h1>
+  title: '차종별 신차 가격표 2027 — 현대·기아·제네시스·수입차 트림별 가격·월 납입금',
+  desc: `현대·기아·제네시스·KGM·르노코리아·쉐보레와 인기 수입차 ${M.length}개 차종의 2027 공식 판매가와 할부·리스·장기렌트 예상 월 납입금, 전기차 지역별 보조금을 차종별로 정리했어요.`,
+  body: `<h1>차종별 신차 가격표 (2027년)</h1>
 <p class="lead">제조사 공식 가격표 기준 ${M.length}개 차종이에요. 차종을 누르면 트림별 가격과 할부·리스·렌트 월 납입금${S ? ', 전기차 지역별 실구매가' : ''}를 볼 수 있어요.</p>
 <a class="cta" href="/car/">내 조건으로 계산하기 →</a>
 ${makers.map(mk => `<h2>${esc(mk)}</h2><div class="card"><div style="overflow-x:auto"><table><tr><th>차종</th><th>차급</th><th class="n">가격</th></tr>${M.filter(m => m.maker === mk).map(m => { const p = m.trims.map(t => t.price); return `<tr><td><a href="/car/${m.slug}/">${esc(m.model)}</a>${m.trims.some(t => t.fuel === '전기') ? ' <span class="sub">전기</span>' : ''}</td><td>${m.class}</td><td class="n">${manw(Math.min(...p))}~${manw(Math.max(...p))}</td></tr>`; }).join('')}</table></div></div>`).join('\n')}

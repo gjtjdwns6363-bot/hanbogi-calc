@@ -5,13 +5,14 @@ var _schedule = typeof schedule === 'function' ? schedule : require('../loan/amo
 // 운용리스 잔존가치 기본 가정(차값 대비 %, 계약 기간별). 회사·차종마다 다르다.
 var RESIDUAL = { 12: 65, 24: 55, 36: 45, 48: 38, 60: 30, 72: 25 }; // 여신금융협회 공시 주석: 무보증잔존가치 평균 30~50%
 
-// 취득세: 비영업용 승용 7%(경차 4%, 픽업 등 화물 5%), 영업용(렌트) 4%. 경차 최대 75만(비영업용, 2027-12-31), 전기차 최대 140만(2026-12-31) 감면.
+// 취득세: 비영업용 승용 7%(경차 4%, 픽업 등 화물 5%), 영업용(렌트) 4%. 경차 최대 75만(비영업용, 2027-12-31), 전기차 최대 90만(2027년, 2028~29년은 70만) 감면.
+// 전기차 한도는 2026-12-29 국회를 통과한 지방세특례제한법 개정안 기준(2027-01-01 현재 공포 확인 전).
 // 신차는 부가세를 뺀 공급가액(가격 ÷ 1.1), 중고차는 거래가격이 과세표준. 근거: 지방세법 제12조, 지방세특례제한법 제66·67조.
 function acqTax(price, kind, o) {
   o = o || {};
   const base = o.used ? price : price / 1.1;
   const t = Math.floor(base * (o.biz || kind === 'light' ? 0.04 : o.truck ? 0.05 : 0.07) / 10) * 10;
-  const cut = kind === 'ev' ? Math.min(t, 1400000) : kind === 'light' && !o.biz ? Math.min(t, 750000) : 0;
+  const cut = kind === 'ev' ? Math.min(t, 900000) : kind === 'light' && !o.biz ? Math.min(t, 750000) : 0;
   return { tax: t, cut, net: t - cut };
 }
 
